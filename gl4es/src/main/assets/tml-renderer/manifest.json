@@ -14,7 +14,7 @@
         {
           "fileName": "libGL_gl4es.so",
           "assetPath": "tml-renderer/arm64-v8a/libGL_gl4es.so",
-          "sha256": "e1074532e0653cf7b4e0e39af908c410cf5c1d50d6e9812c5e68ab50e2572f42"
+          "sha256": "c3c95ec3804ec646799d72819fd0a8f18b667803ae0210e1e97b134a1bde53e4"
         },
         {
           "fileName": "libEGL_gl4es.so",

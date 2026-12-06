@@ -1,0 +1,55 @@
+--- a/src/gl/framebuffers.c
++++ b/src/gl/framebuffers.c
+@@ -1407,6 +1407,31 @@
+     if(srcX1==srcX0 || srcY1==srcY0)
+         return; // nothing to draw
+ 
++#if defined(__ANDROID__) && defined(NOX11) && !defined(NOEGL)
++    /* A GLES 3 context can copy color attachments without using the application's
++       texture, vertex-array or sampler state to draw a fullscreen quad. */
++    if (mask == GL_COLOR_BUFFER_BIT && glstate->fbo.fbo_read != glstate->fbo.fbo_draw) {
++        LOAD_GLES(glGetString);
++        const char *version = (const char *)gles_glGetString(GL_VERSION);
++        if (version && strncmp(version, "OpenGL ES 3.", 12) == 0) {
++            typedef void (*glBlitFramebuffer_PTR)(GLint, GLint, GLint, GLint,
++                GLint, GLint, GLint, GLint, GLbitfield, GLenum);
++            LOAD_GLES(glBlitFramebuffer);
++            LOAD_GLES(glBindFramebuffer);
++            if (gles_glBlitFramebuffer && gles_glBindFramebuffer) {
++                GLuint read = glstate->fbo.fbo_read->id;
++                GLuint draw = glstate->fbo.fbo_draw->id;
++                GLuint current = glstate->fbo.current_fb->id;
++                gles_glBindFramebuffer(GL_READ_FRAMEBUFFER, read ? read : glstate->fbo.mainfbo_fbo);
++                gles_glBindFramebuffer(GL_DRAW_FRAMEBUFFER, draw ? draw : glstate->fbo.mainfbo_fbo);
++                gles_glBlitFramebuffer(srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter);
++                gles_glBindFramebuffer(GL_FRAMEBUFFER, current ? current : glstate->fbo.mainfbo_fbo);
++                return;
++            }
++        }
++    }
++#endif
++
+     GLuint texture = (glstate->fbo.fbo_read->id==0 && glstate->fbo.mainfbo_fbo)?glstate->fbo.mainfbo_tex:glstate->fbo.fbo_read->color[0];
+ 
+     int created = (texture==0 || (glstate->fbo.fbo_read==glstate->fbo.fbo_draw));
+@@ -1483,6 +1508,20 @@
+         fbowidth  = glstate->fbo.fbo_draw->width;
+         fboheight = glstate->fbo.fbo_draw->height;
+     }
++#if defined(__ANDROID__) && defined(NOX11) && !defined(NOEGL)
++    /* EGL windows and pbuffers have no GLX drawable to supply their dimensions. */
++    if (glstate->fbo.fbo_draw->id == 0 && !glstate->fbo.mainfbo_fbo) {
++        LOAD_EGL(eglGetCurrentDisplay);
++        LOAD_EGL(eglGetCurrentSurface);
++        LOAD_EGL(eglQuerySurface);
++        EGLDisplay display = egl_eglGetCurrentDisplay();
++        EGLSurface surface = egl_eglGetCurrentSurface(EGL_DRAW);
++        if (display != EGL_NO_DISPLAY && surface != EGL_NO_SURFACE) {
++            egl_eglQuerySurface(display, surface, EGL_WIDTH, &fbowidth);
++            egl_eglQuerySurface(display, surface, EGL_HEIGHT, &fboheight);
++        }
++    }
++#endif
+     GLint vp[4];
+     memcpy(vp, &glstate->raster.viewport, sizeof(vp));
+     gl4es_glViewport(0, 0, fbowidth, fboheight);

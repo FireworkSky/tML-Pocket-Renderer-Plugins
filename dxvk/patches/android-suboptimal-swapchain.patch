@@ -1,0 +1,66 @@
+--- a/src/dxvk/dxvk_presenter.cpp
++++ b/src/dxvk/dxvk_presenter.cpp
+@@ -8,6 +8,16 @@
+ #include "../wsi/wsi_window.h"
+ 
+ namespace dxvk {
++
++  static VkResult normalizeWsiResult(VkResult status) {
++#ifdef __ANDROID__
++    // Android can continually report suboptimal for a usable, rotated surface.
++    // Extent changes and out-of-date surfaces still recreate the swapchain.
++    if (status == VK_SUBOPTIMAL_KHR)
++      return VK_SUCCESS;
++#endif
++    return status;
++  }
+ 
+   const std::array<std::pair<VkColorSpaceKHR, VkColorSpaceKHR>, 2> Presenter::s_colorSpaceFallbacks = {{
+     { VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT, VK_COLOR_SPACE_HDR10_ST2084_EXT },
+@@ -104,9 +114,9 @@
+ 
+       waitForSwapchainFence(sync);
+ 
+-      m_acquireStatus = m_vkd->vkAcquireNextImageKHR(m_vkd->device(),
++      m_acquireStatus = normalizeWsiResult(m_vkd->vkAcquireNextImageKHR(m_vkd->device(),
+         m_swapchain, std::numeric_limits<uint64_t>::max(),
+-        sync.acquire, VK_NULL_HANDLE, &m_imageIndex);
++        sync.acquire, VK_NULL_HANDLE, &m_imageIndex));
+     }
+ 
+     // This is a normal occurence, but may be useful for
+@@ -128,9 +138,9 @@
+ 
+       PresenterSync sync = m_semaphores.at(m_frameIndex);
+ 
+-      m_acquireStatus = m_vkd->vkAcquireNextImageKHR(m_vkd->device(),
++      m_acquireStatus = normalizeWsiResult(m_vkd->vkAcquireNextImageKHR(m_vkd->device(),
+         m_swapchain, std::numeric_limits<uint64_t>::max(),
+-        sync.acquire, VK_NULL_HANDLE, &m_imageIndex);
++        sync.acquire, VK_NULL_HANDLE, &m_imageIndex));
+ 
+       if (m_acquireStatus < 0) {
+         Logger::info(str::format("Presenter: Got ", m_acquireStatus, " from fresh swapchain"));
+@@ -289,8 +299,8 @@
+     if (latencyFrameId)
+       setLatencyMarker(latencyFrameId, VK_LATENCY_MARKER_PRESENT_START_NV);
+ 
+-    VkResult status = m_vkd->vkQueuePresentKHR(
+-      m_device->queues().graphics.queueHandle, &info);
++    VkResult status = normalizeWsiResult(m_vkd->vkQueuePresentKHR(
++      m_device->queues().graphics.queueHandle, &info));
+ 
+     if (latencyFrameId)
+       setLatencyMarker(latencyFrameId, VK_LATENCY_MARKER_PRESENT_END_NV);
+@@ -340,9 +350,9 @@
+       PresenterSync& nextSync = m_semaphores.at(m_frameIndex);
+       waitForSwapchainFence(nextSync);
+ 
+-      m_acquireStatus = m_vkd->vkAcquireNextImageKHR(m_vkd->device(),
++      m_acquireStatus = normalizeWsiResult(m_vkd->vkAcquireNextImageKHR(m_vkd->device(),
+         m_swapchain, std::numeric_limits<uint64_t>::max(),
+-        nextSync.acquire, VK_NULL_HANDLE, &m_imageIndex);
++        nextSync.acquire, VK_NULL_HANDLE, &m_imageIndex));
+     }
+ 
+     // Recreate the swapchain on the next acquire, even if we get suboptimal.
