@@ -7,10 +7,10 @@ android {
     compileSdk = 37
     defaultConfig {
         applicationId = "dev.tml.renderer.angle"
-        minSdk = 35
+        minSdk = 28
         targetSdk = 37
-        versionCode = 2
-        versionName = "2.1.1-63ca6dbc"
+        versionCode = 3
+        versionName = "2.1.1-2f91cb5f"
     }
     val keyDir = File(System.getProperty("user.home"), ".android/tml-pocket-release")
     val credentials = keyDir.resolve("signing.properties")

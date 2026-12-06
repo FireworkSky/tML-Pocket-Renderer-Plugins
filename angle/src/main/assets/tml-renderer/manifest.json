@@ -6,7 +6,7 @@
       "displayName": "ANGLE",
       "description": "OpenGL ES over Vulkan renderer (ANGLE)",
       "backend": "angle",
-      "minAndroidApi": 35,
+      "minAndroidApi": 28,
       "abis": [
         "arm64-v8a"
       ],
@@ -14,12 +14,12 @@
         {
           "fileName": "libGLESv2_angle.so",
           "assetPath": "tml-renderer/arm64-v8a/libGLESv2_angle.so",
-          "sha256": "18791b598aff58389bae6a80f091cc445bac621f79ce977b7cf4443e989fc68e"
+          "sha256": "0e0d9347086282008752b9bca0f87a8bb912b22129b6374c1a14a8aaf6fad28c"
         },
         {
           "fileName": "libEGL_angle.so",
           "assetPath": "tml-renderer/arm64-v8a/libEGL_angle.so",
-          "sha256": "4317f5bf06be62165a4f9e730af7eea4336dc2d4813c8277fef1348a70235871"
+          "sha256": "a34c326b3702bf1d32e9081a6cb2b1e01514b85336f8c3f34bc9a73ee203de51"
         }
       ]
     }
