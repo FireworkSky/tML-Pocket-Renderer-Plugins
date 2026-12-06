@@ -1,2 +1,3 @@
-ANGLE
-https://github.com/RotatingArtDev/RotatingartLauncher
+ANGLE 2.1.1 git hash 63ca6dbc76b6. Android ARM64, built targeting Android NDK API 35.
+https://github.com/google/angle/commit/63ca6dbc76b6aa53f74bec8d8b522dcdc966f7c8
+https://github.com/XiaoMu7935/angle-android-build/actions/runs/47514937347

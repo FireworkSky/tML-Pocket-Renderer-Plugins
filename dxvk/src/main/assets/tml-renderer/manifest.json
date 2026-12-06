@@ -29,12 +29,12 @@
         {
           "fileName": "libdxvk_dxgi.so",
           "assetPath": "tml-renderer/arm64-v8a/libdxvk_dxgi.so",
-          "sha256": "ae6df47c45e2cf1ef396c53b966c4874bb9237d70503ec064b730342168e69d0"
+          "sha256": "ee8ab2ddc3ed5168139d8252e7edccf274f4e939dddb14248b5aa2501fd61a59"
         },
         {
           "fileName": "libdxvk_d3d11.so",
           "assetPath": "tml-renderer/arm64-v8a/libdxvk_d3d11.so",
-          "sha256": "8a039cbe5ff6824e9be6e62ab61bf6d1d1a8b9365f736e376f546e9889364f31"
+          "sha256": "d661c63854d76beb86520a369c6f35a3dd0c5fff133b304e37e7f5aaa3e734c4"
         }
       ]
     }

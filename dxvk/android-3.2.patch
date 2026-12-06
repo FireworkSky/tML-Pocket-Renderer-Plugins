@@ -1,0 +1,52 @@
+--- a/meson.build
++++ b/meson.build
+@@ -144,7 +144,7 @@
+     endif
+     dxvk_version += [ padded ]
+   endforeach
+-  dxvk_so_version = {'version': dxvk_abi_version + '.' + dxvk_version[0] + dxvk_version[1] + dxvk_version[2]}
++  dxvk_so_version = {}
+ 
+   wrc           = find_program('touch')
+   wrc_generator = generator(wrc, output : [ '@BASENAME@_ignored.h' ], arguments : [ '@OUTPUT@' ] )
+@@ -156,7 +156,7 @@
+   ]
+ 
+   lib_sdl3 = dependency('sdl3', required: get_option('native_sdl3'))
+-  lib_sdl2 = dependency('sdl2', required: get_option('native_sdl2'))
++  lib_sdl2 = declare_dependency(include_directories: include_directories(meson.get_external_property('sdl2_include')))
+   lib_glfw = dependency('glfw3', required: get_option('native_glfw'))
+   if lib_sdl3.found()
+     compiler_args += ['-DDXVK_WSI_SDL3']
+--- a/src/wsi/sdl2/wsi_platform_sdl2.cpp
++++ b/src/wsi/sdl2/wsi_platform_sdl2.cpp
+@@ -16,7 +16,7 @@
+ #elif defined(__APPLE__)
+         "libSDL2-2.0.0.dylib"
+ #else
+-        "libSDL2-2.0.so.0"
++        "libSDL2.so"
+ #endif
+       );
+     if (libsdl == nullptr)
+--- a/src/vulkan/vulkan_loader.cpp
++++ b/src/vulkan/vulkan_loader.cpp
+@@ -1,4 +1,6 @@
+ #include <tuple>
++#include <cstdlib>
++#include <cstdint>
+ 
+ #include "vulkan_loader.h"
+ 
+@@ -10,6 +12,11 @@
+ namespace dxvk::vk {
+ 
+   static std::pair<HMODULE, PFN_vkGetInstanceProcAddr> loadVulkanLibrary() {
++    // The launcher supplies the Vulkan entry point used by its SDL surface.
++    if (const char* address = std::getenv("VK_GET_INSTANCE_PROC_ADDR")) {
++      auto proc = reinterpret_cast<PFN_vkGetInstanceProcAddr>(std::strtoull(address, nullptr, 16));
++      if (proc) return { nullptr, proc };
++    }
+     static const std::array dllNames = {
+ #ifdef _WIN32
+       "winevulkan.dll",

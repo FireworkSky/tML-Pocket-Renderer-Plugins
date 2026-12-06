@@ -1,2 +1,2 @@
-GL4ES
-https://github.com/RotatingArtDev/RotatingartLauncher
+GL4ES 1.1.7, Android ARM64 with EGL wrapper, built with NDK r28.
+https://github.com/RotatingArtDev/gl4es/tree/8197992d93890a7029a1e423bd4ca06d3a11e494
