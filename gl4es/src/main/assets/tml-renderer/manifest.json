@@ -1,0 +1,27 @@
+{
+  "protocolVersion": 1,
+  "renderers": [
+    {
+      "id": "gl4es",
+      "displayName": "GL4ES",
+      "description": "OpenGL compatibility renderer (GL4ES)",
+      "backend": "gl4es",
+      "minAndroidApi": 28,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "libraries": [
+        {
+          "fileName": "libGL_gl4es.so",
+          "assetPath": "tml-renderer/arm64-v8a/libGL_gl4es.so",
+          "sha256": "cef6ba4849b536977cd50f87118eb41c6f59e1945397f6dbd95aee8019058f02"
+        },
+        {
+          "fileName": "libEGL_gl4es.so",
+          "assetPath": "tml-renderer/arm64-v8a/libEGL_gl4es.so",
+          "sha256": "29ef63e11ec2f07fed7ea036cd6533190a8e09edba3eb854b611c4990b9ec420"
+        }
+      ]
+    }
+  ]
+}

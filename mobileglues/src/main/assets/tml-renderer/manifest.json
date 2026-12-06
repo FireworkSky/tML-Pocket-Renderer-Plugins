@@ -1,0 +1,22 @@
+{
+  "protocolVersion": 1,
+  "renderers": [
+    {
+      "id": "mobileglues",
+      "displayName": "MobileGlues",
+      "description": "Desktop OpenGL to OpenGL ES 3.2 translator (MobileGlues)",
+      "backend": "mobileglues",
+      "minAndroidApi": 28,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "libraries": [
+        {
+          "fileName": "libmobileglues.so",
+          "assetPath": "tml-renderer/arm64-v8a/libmobileglues.so",
+          "sha256": "c50a436eac5f70a77cd446ebbe1978dd6c2bb4089b1bf4468020a09a9f169fbc"
+        }
+      ]
+    }
+  ]
+}

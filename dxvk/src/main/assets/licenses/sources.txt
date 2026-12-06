@@ -1,0 +1,5 @@
+DXVK Native 2.7.1, SDL2 WSI, Android ARM64
+https://github.com/RotatingArtDev/RotatingartLauncher/tree/20c467f67b6119130c42d8de7fa46d1c978484ae/app/src/main
+DXVK submodule cbea042b9a77f57378f84c06060ca82e91abec37
+vkd3d 1.18, revision 47a1d15 (Wine project, LGPL-2.1-or-later)
+https://gitlab.winehq.org/wine/vkd3d

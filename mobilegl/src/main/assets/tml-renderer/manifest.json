@@ -1,0 +1,22 @@
+{
+  "protocolVersion": 1,
+  "renderers": [
+    {
+      "id": "mobilegl",
+      "displayName": "MobileGL",
+      "description": "Desktop OpenGL over OpenGL ES (MobileGL DirectGLES)",
+      "backend": "mobilegl",
+      "minAndroidApi": 28,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "libraries": [
+        {
+          "fileName": "libMobileGL.so",
+          "assetPath": "tml-renderer/arm64-v8a/libMobileGL.so",
+          "sha256": "ddd6987f6cae6138d813391789ef14fd3f5d60e996316767be05832a9c8c95a9"
+        }
+      ]
+    }
+  ]
+}

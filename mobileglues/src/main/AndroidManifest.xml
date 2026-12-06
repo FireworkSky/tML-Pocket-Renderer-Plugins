@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="tML Pocket · MobileGlues" android:allowBackup="false">
+        <service android:name=".MarkerService" android:exported="true">
+            <intent-filter><action android:name="dev.tml.mobilelauncher.action.RENDERER_PLUGIN" /></intent-filter>
+        </service>
+    </application>
+</manifest>

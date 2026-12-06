@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x403000" android:required="false" />
+    <application android:label="tML Pocket · DXVK" android:allowBackup="false">
+        <service android:name=".MarkerService" android:exported="true">
+            <intent-filter><action android:name="dev.tml.mobilelauncher.action.RENDERER_PLUGIN" /></intent-filter>
+        </service>
+    </application>
+</manifest>

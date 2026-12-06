@@ -1,0 +1,42 @@
+{
+  "protocolVersion": 1,
+  "renderers": [
+    {
+      "id": "dxvk",
+      "displayName": "DXVK Native (D3D11)",
+      "description": "Experimental D3D11 over Vulkan 1.3 for Android ARM64",
+      "backend": "dxvk",
+      "minAndroidApi": 28,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "libraries": [
+        {
+          "fileName": "libvkd3d-shader.so",
+          "assetPath": "tml-renderer/arm64-v8a/libvkd3d-shader.so",
+          "sha256": "5e39dee0d933319f737de0cfef23bb288d6d601cb80b28039578eacc4839da2f"
+        },
+        {
+          "fileName": "libvkd3d.so",
+          "assetPath": "tml-renderer/arm64-v8a/libvkd3d.so",
+          "sha256": "1c1fc086c3521ba18ae1a58101d3cb00e833b9a96f0c93dd5d8becf5c71a6451"
+        },
+        {
+          "fileName": "libvkd3d-utils.so",
+          "assetPath": "tml-renderer/arm64-v8a/libvkd3d-utils.so",
+          "sha256": "e161ce1017ed03efca45fa286cbf6e9c66825b19cb13e8a63885e52b1ca22f5e"
+        },
+        {
+          "fileName": "libdxvk_dxgi.so",
+          "assetPath": "tml-renderer/arm64-v8a/libdxvk_dxgi.so",
+          "sha256": "ae6df47c45e2cf1ef396c53b966c4874bb9237d70503ec064b730342168e69d0"
+        },
+        {
+          "fileName": "libdxvk_d3d11.so",
+          "assetPath": "tml-renderer/arm64-v8a/libdxvk_d3d11.so",
+          "sha256": "8a039cbe5ff6824e9be6e62ab61bf6d1d1a8b9365f736e376f546e9889364f31"
+        }
+      ]
+    }
+  ]
+}
