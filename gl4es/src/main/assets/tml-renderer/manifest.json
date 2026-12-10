@@ -14,12 +14,12 @@
         {
           "fileName": "libGL_gl4es.so",
           "assetPath": "tml-renderer/arm64-v8a/libGL_gl4es.so",
-          "sha256": "c3c95ec3804ec646799d72819fd0a8f18b667803ae0210e1e97b134a1bde53e4"
+          "sha256": "148b68b95387163908d74e68e09163b3ff5928b2422ac3f28560db4160970a73"
         },
         {
           "fileName": "libEGL_gl4es.so",
           "assetPath": "tml-renderer/arm64-v8a/libEGL_gl4es.so",
-          "sha256": "b98bdad5d5bafefc2f7b581dd2e45893dd097d4ddba1aeac41c5478962e2f4c7"
+          "sha256": "080359f787a46024dcadb931435ebdf8ff4bdac2d198ce99b174346d73e315b5"
         }
       ]
     }

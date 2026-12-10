@@ -1,6 +1,8 @@
+diff --git a/src/gl/framebuffers.c b/src/gl/framebuffers.c
+index 93194fcf..77ac74b5 100644
 --- a/src/gl/framebuffers.c
 +++ b/src/gl/framebuffers.c
-@@ -1407,6 +1407,31 @@
+@@ -1407,6 +1407,35 @@ void APIENTRY_GL4ES gl4es_glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX
      if(srcX1==srcX0 || srcY1==srcY0)
          return; // nothing to draw
  
@@ -8,9 +10,13 @@
 +    /* A GLES 3 context can copy color attachments without using the application's
 +       texture, vertex-array or sampler state to draw a fullscreen quad. */
 +    if (mask == GL_COLOR_BUFFER_BIT && glstate->fbo.fbo_read != glstate->fbo.fbo_draw) {
-+        LOAD_GLES(glGetString);
-+        const char *version = (const char *)gles_glGetString(GL_VERSION);
-+        if (version && strncmp(version, "OpenGL ES 3.", 12) == 0) {
++        static int gles3_blit = -1;
++        if (gles3_blit < 0) {
++            LOAD_GLES(glGetString);
++            const char *version = gles_glGetString ? (const char *)gles_glGetString(GL_VERSION) : NULL;
++            gles3_blit = (version && strncmp(version, "OpenGL ES 3.", 12) == 0) ? 1 : 0;
++        }
++        if (gles3_blit) {
 +            typedef void (*glBlitFramebuffer_PTR)(GLint, GLint, GLint, GLint,
 +                GLint, GLint, GLint, GLint, GLbitfield, GLenum);
 +            LOAD_GLES(glBlitFramebuffer);
@@ -32,7 +38,7 @@
      GLuint texture = (glstate->fbo.fbo_read->id==0 && glstate->fbo.mainfbo_fbo)?glstate->fbo.mainfbo_tex:glstate->fbo.fbo_read->color[0];
  
      int created = (texture==0 || (glstate->fbo.fbo_read==glstate->fbo.fbo_draw));
-@@ -1483,6 +1508,20 @@
+@@ -1483,6 +1512,20 @@ void APIENTRY_GL4ES gl4es_glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX
          fbowidth  = glstate->fbo.fbo_draw->width;
          fboheight = glstate->fbo.fbo_draw->height;
      }
