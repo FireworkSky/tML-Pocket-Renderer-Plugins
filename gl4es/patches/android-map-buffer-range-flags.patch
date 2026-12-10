@@ -1,0 +1,47 @@
+diff --git a/src/gl/buffers.c b/src/gl/buffers.c
+index 8fd8b552..77503470 100644
+--- a/src/gl/buffers.c
++++ b/src/gl/buffers.c
+@@ -516,15 +516,16 @@ GLboolean APIENTRY_GL4ES gl4es_glUnmapBuffer(GLenum target) {
+         if (gles_glMapBufferRange != NULL && // sanity check
+             gles_glUnmapBuffer != NULL)
+         {
++            // glMapBuffer stores desktop enums (GL_WRITE_ONLY/GL_READ_WRITE); glMapBufferRange requires bitflags.
+             void* mappedPtr = gles_glMapBufferRange(
+                     buff->type,
+                     0,
+                     buff->size,
+-                    buff->access);
++                    GL_MAP_WRITE_BIT_EXT | GL_MAP_INVALIDATE_BUFFER_BIT_EXT);
+             if (mappedPtr) {
+                 memcpy(mappedPtr, buff->data, buff->size);
+                 // Unmap the buffer
+-                gles_glUnmapBuffer(target);
++                gles_glUnmapBuffer(buff->type);
+             }
+             else {
+                 // Fallback to glBufferSubData
+@@ -550,15 +551,21 @@ GLboolean APIENTRY_GL4ES gl4es_glUnmapBuffer(GLenum target) {
+         if (gles_glMapBufferRange != NULL && // sanity check
+             gles_glUnmapBuffer != NULL)
+         {
++            // Only forward INVALIDATE_BUFFER when overwriting the entire buffer; otherwise keep INVALIDATE_RANGE.
++            GLbitfield glesAccess = GL_MAP_WRITE_BIT_EXT
++                | (buff->access & (GL_MAP_INVALIDATE_RANGE_BIT_EXT | GL_MAP_UNSYNCHRONIZED_BIT_EXT));
++            if (buff->offset == 0 && buff->length == buff->size) {
++                glesAccess |= (buff->access & GL_MAP_INVALIDATE_BUFFER_BIT_EXT);
++            }
+             void* mappedPtr = gles_glMapBufferRange(
+                     buff->type,
+                     buff->offset,
+                     buff->length,
+-                    buff->access);
++                    glesAccess);
+             if (mappedPtr) {
+                 memcpy(mappedPtr, (void*)((uintptr_t)buff->data+buff->offset), buff->length);
+                 // Unmap the buffer
+-                gles_glUnmapBuffer(target);
++                gles_glUnmapBuffer(buff->type);
+             }
+             else {
+                 // Fallback to glBufferSubData
